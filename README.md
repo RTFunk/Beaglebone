@@ -43,3 +43,42 @@ Style
 
 To simplify style conflicts, please use the following tools to clean-up the styles:
 * JS/CSS/HTML: https://www.npmjs.com/package/js-beautify version 1.5.10
+
+Current configurations
+SD card using Buster bone-debian-10.3-console-armhf-2020-04-06-1gb
+Firmware (most current?)
+
+To connect to internet
+  Make sure host is sharing the connection and that the BB connection is set to 192.168.7.1 IPV4 settings
+  Then do the following:
+    sudo -i
+    add default gw 192.168.7.1
+    echo "nameserver 8.8.8.8" >> /etc/resolv/configurations
+
+To use GCC in this configuration do the following:
+  sudo mount /dev/mmclk1p1 /mnt/c
+  export path to change all paths to the mnt/c/x directories EXCEPT /bin
+  /bin:/mnt/c/usr/bin:/mnt/c/usr/local/bin
+
+  then you should be able to GCC fine
+
+lsblk and df for disk listings and capacity
+
+to move files back and forth
+TO 
+ use PSFTP
+  lcd  location on host computer
+  open debian@192.168.7.2
+  put file  
+
+     use put -r for directories
+
+from 
+   use command Line on host computer
+   scp -r debian@192.168.7.2:/usr/lib/gcc c:\Users\rtfun\beagletransfer\lib
+
+
+
+   
+
+
